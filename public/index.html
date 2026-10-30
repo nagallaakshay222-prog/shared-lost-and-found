@@ -1,0 +1,471 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#173f35">
+
+    <title>Campus Lost &amp; Found</title>
+
+    <!-- The CSS file must be in the same public folder -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="#" class="logo" aria-label="Campus Lost and Found home">
+                <span class="logo-icon">⌕</span>
+                <span>Campus <strong>Lost &amp; Found</strong></span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="#items-section">Browse Items</a>
+                <a href="#report-section">Report an Item</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">YOUR CAMPUS COMMUNITY</span>
+
+                <h1>Lost something?<br>
+                    <span>Let's find it.</span>
+                </h1>
+
+                <p>
+                    A central place for our campus community to report lost
+                    belongings and reunite found items with their owners.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#items-section">
+                        Browse Items
+                    </a>
+
+                    <a class="button button-secondary" href="#report-section">
+                        Report an Item
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-card" aria-label="Lost and found information">
+                <div class="hero-card-icon">✦</div>
+                <h2>Every item has a way home.</h2>
+                <p>Help someone reconnect with something important.</p>
+                <div class="hero-card-decoration">LOST · FOUND · REUNITED</div>
+            </div>
+        </section>
+
+        <section class="stats-section" aria-label="Website information">
+            <div class="stat-card">
+                <span class="stat-number">01</span>
+                <span class="stat-label">Search reported items</span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-number">02</span>
+                <span class="stat-label">Report lost or found belongings</span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-number">03</span>
+                <span class="stat-label">Connect with the owner or finder</span>
+            </div>
+        </section>
+
+        <section class="items-section" id="items-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">ITEM DIRECTORY</span>
+                    <h2>Explore reported items</h2>
+                    <p>Search the items reported by your campus community.</p>
+                </div>
+
+                <a class="text-link" href="#report-section">
+                    Have an item to report? →
+                </a>
+            </div>
+
+            <div class="search-controls">
+                <label class="search-box">
+                    <span aria-hidden="true">⌕</span>
+                    <input
+                        type="search"
+                        id="search-input"
+                        placeholder="Search by item, description or location..."
+                        aria-label="Search reported items"
+                    >
+                </label>
+
+                <label class="filter-control">
+                    <span class="visually-hidden">Filter items by type</span>
+                    <select id="type-filter">
+                        <option value="All">All Items</option>
+                        <option value="Lost">Lost Items</option>
+                        <option value="Found">Found Items</option>
+                    </select>
+                </label>
+            </div>
+
+            <div id="status-message" class="status-message" role="status"
+                 aria-live="polite"></div>
+
+            <div id="item-list" class="item-list">
+                <div class="loading-state">Loading reported items...</div>
+            </div>
+        </section>
+
+        <section class="report-section" id="report-section">
+            <div class="report-intro">
+                <span class="eyebrow">HELP YOUR COMMUNITY</span>
+                <h2>Report an item</h2>
+                <p>
+                    Lost something or found something on campus?
+                    Share the details so the right person can find it.
+                </p>
+
+                <div class="report-note">
+                    <strong>Before you submit</strong>
+                    <p>
+                        Provide accurate details and a contact method.
+                        Avoid publishing passwords, identification numbers,
+                        or other sensitive personal information.
+                    </p>
+                </div>
+            </div>
+
+            <form id="report-form" class="report-form">
+                <div class="form-heading">
+                    <h3>Item details</h3>
+                    <p>Fields marked * are required.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="item-title">Item name *</label>
+                    <input
+                        type="text"
+                        id="item-title"
+                        name="title"
+                        placeholder="e.g. Black water bottle"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="item-type">Report type *</label>
+                        <select id="item-type" name="type" required>
+                            <option value="Lost">I lost an item</option>
+                            <option value="Found">I found an item</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="item-date">Date *</label>
+                        <input type="date" id="item-date" name="date" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="item-description">Description *</label>
+                    <textarea
+                        id="item-description"
+                        name="description"
+                        rows="4"
+                        maxlength="1000"
+                        placeholder="Describe the item, including identifying details..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="item-location">Last seen / found location *</label>
+                    <input
+                        type="text"
+                        id="item-location"
+                        name="location"
+                        maxlength="150"
+                        placeholder="e.g. Library, second floor"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="item-contact">Contact information *</label>
+                    <input
+                        type="text"
+                        id="item-contact"
+                        name="contact"
+                        maxlength="150"
+                        placeholder="Email or another suitable contact method"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="submit-button"
+                        class="button button-primary submit-button">
+                    Submit Report
+                </button>
+
+                <p id="form-message" class="form-message" role="status"
+                   aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>Campus Lost &amp; Found</p>
+            <p>Small things matter. Let's help them find their way home.</p>
+        </div>
+    </footer>
+
+    <script>
+        "use strict";
+
+        // The frontend and API use the same server.
+        const API_URL = "/api/items";
+
+        const itemList = document.getElementById("item-list");
+        const searchInput = document.getElementById("search-input");
+        const typeFilter = document.getElementById("type-filter");
+        const reportForm = document.getElementById("report-form");
+        const formMessage = document.getElementById("form-message");
+        const statusMessage = document.getElementById("status-message");
+        const submitButton = document.getElementById("submit-button");
+
+        let items = [];
+
+        // Build item cards using textContent to safely display user-submitted text.
+        function createItemCard(item) {
+            const card = document.createElement("article");
+            card.className = "item-card";
+
+            const badge = document.createElement("span");
+            badge.className = "item-badge " +
+                (item.type === "Found" ? "badge-found" : "badge-lost");
+            badge.textContent = item.type || "Item";
+
+            const title = document.createElement("h3");
+            title.textContent = item.title || "Untitled item";
+
+            const description = document.createElement("p");
+            description.className = "item-description";
+            description.textContent = item.description || "No description provided.";
+
+            const location = document.createElement("p");
+            location.className = "item-detail";
+            location.textContent = "📍 Location: " + (item.location || "Not specified");
+
+            const date = document.createElement("p");
+            date.className = "item-detail";
+            date.textContent = "📅 Date: " + (item.date || "Not specified");
+
+            const contact = document.createElement("p");
+            contact.className = "item-detail";
+            contact.textContent = "Contact: " + (item.contact || "Not provided");
+
+            card.append(badge, title, description, location, date, contact);
+
+            return card;
+        }
+
+        function renderItems() {
+            const searchTerm = searchInput.value.trim().toLowerCase();
+            const selectedType = typeFilter.value;
+
+            const filteredItems = items.filter((item) => {
+                const searchableText = [
+                    item.title,
+                    item.description,
+                    item.location,
+                    item.type
+                ].filter(Boolean).join(" ").toLowerCase();
+
+                const matchesSearch = searchableText.includes(searchTerm);
+                const matchesType =
+                    selectedType === "All" || item.type === selectedType;
+
+                return matchesSearch && matchesType;
+            });
+
+            itemList.replaceChildren();
+
+            if (filteredItems.length === 0) {
+                const empty = document.createElement("div");
+                empty.className = "empty-state";
+
+                const heading = document.createElement("h3");
+                heading.textContent = items.length === 0
+                    ? "No reports yet"
+                    : "No matching items";
+
+                const message = document.createElement("p");
+                message.textContent = items.length === 0
+                    ? "Be the first to report a lost or found item."
+                    : "Try another search term or change the filter.";
+
+                empty.append(heading, message);
+                itemList.appendChild(empty);
+                return;
+            }
+
+            filteredItems.forEach((item) => {
+                itemList.appendChild(createItemCard(item));
+            });
+        }
+
+        async function loadItems() {
+            itemList.replaceChildren();
+
+            const loading = document.createElement("p");
+            loading.className = "loading-state";
+            loading.textContent = "Loading reported items...";
+            itemList.appendChild(loading);
+
+            statusMessage.textContent = "";
+
+            try {
+                const response = await fetch(API_URL);
+
+                if (!response.ok) {
+                    throw new Error("Server returned status " + response.status);
+                }
+
+                const result = await response.json();
+
+                // Supports either { items: [...] } or a direct array response.
+                const receivedItems = Array.isArray(result)
+                    ? result
+                    : result.items;
+
+                if (!Array.isArray(receivedItems)) {
+                    throw new Error(
+                        "Unexpected API response. Expected an items array."
+                    );
+                }
+
+                items = receivedItems;
+                renderItems();
+            } catch (error) {
+                console.error("Could not load items:", error);
+                itemList.replaceChildren();
+
+                const errorBox = document.createElement("div");
+                errorBox.className = "empty-state";
+
+                const heading = document.createElement("h3");
+                heading.textContent = "Unable to load items";
+
+                const message = document.createElement("p");
+                message.textContent =
+                    "Check that the backend server is running and the GET /api/items endpoint is available.";
+
+                const retryButton = document.createElement("button");
+                retryButton.type = "button";
+                retryButton.className = "button button-primary";
+                retryButton.textContent = "Try Again";
+                retryButton.addEventListener("click", loadItems);
+
+                errorBox.append(heading, message, retryButton);
+                itemList.appendChild(errorBox);
+
+                statusMessage.textContent =
+                    "The server could not load the reports. Check the backend terminal.";
+            }
+        }
+
+        reportForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            formMessage.textContent = "";
+            submitButton.disabled = true;
+            submitButton.textContent = "Submitting...";
+
+            const newItem = {
+                title: document.getElementById("item-title").value.trim(),
+                type: document.getElementById("item-type").value,
+                description: document.getElementById("item-description").value.trim(),
+                location: document.getElementById("item-location").value.trim(),
+                date: document.getElementById("item-date").value,
+                contact: document.getElementById("item-contact").value.trim()
+            };
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(newItem)
+                });
+
+                const result = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    throw new Error(
+                        result.error || "The server could not save this report."
+                    );
+                }
+
+                // Your backend returns the created item as { item: {...} }.
+                const savedItem = result.item;
+
+                if (!savedItem || savedItem.id === undefined) {
+                    throw new Error(
+                        "The server response did not contain the saved item and its ID."
+                    );
+                }
+
+                items.unshift(savedItem);
+                reportForm.reset();
+
+                // Default the date field to today's local date.
+                setDefaultDate();
+
+                // Show the new report even if the previous search/filter excludes it.
+                searchInput.value = "";
+                typeFilter.value = "All";
+                renderItems();
+
+                formMessage.textContent =
+                    "Report submitted successfully!";
+                formMessage.className = "form-message success-message";
+
+                document.getElementById("items-section").scrollIntoView({
+                    behavior: "smooth"
+                });
+            } catch (error) {
+                console.error("Could not submit report:", error);
+                formMessage.textContent =
+                    error.message || "Could not submit the report. Please try again.";
+                formMessage.className = "form-message error-message";
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = "Submit Report";
+            }
+        });
+
+        function setDefaultDate() {
+            const dateInput = document.getElementById("item-date");
+            const now = new Date();
+            const localDate = new Date(
+                now.getTime() - now.getTimezoneOffset() * 60000
+            ).toISOString().slice(0, 10);
+
+            dateInput.value = localDate;
+        }
+
+        searchInput.addEventListener("input", renderItems);
+        typeFilter.addEventListener("change", renderItems);
+
+        setDefaultDate();
+        loadItems();
+    </script>
+</body>
+</html>
