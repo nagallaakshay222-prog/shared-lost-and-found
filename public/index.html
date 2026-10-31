@@ -416,11 +416,15 @@
                 // Your backend returns the created item as { item: {...} }.
                 const savedItem = result.item;
 
-                if (!savedItem || savedItem.id === undefined) {
-                    throw new Error(
-                        "The server response did not contain the saved item and its ID."
-                    );
-                }
+               // Your backend returns the created item as { item: {...} }.
+// MongoDB uses _id instead of id.
+
+
+if (!savedItem || (!savedItem.id && !savedItem._id)) {
+    throw new Error(
+        "The server response did not contain the saved item and its ID."
+    );
+}
 
                 items.unshift(savedItem);
                 reportForm.reset();
@@ -469,3 +473,4 @@
     </script>
 </body>
 </html>
+
