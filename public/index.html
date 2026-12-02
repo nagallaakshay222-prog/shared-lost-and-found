@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#173f35">
+    <meta name="theme-color" content="#514477">
 
     <title>Campus Lost &amp; Found</title>
 
@@ -31,6 +31,8 @@
         <section class="hero">
             <div class="hero-content">
                 <span class="eyebrow">YOUR CAMPUS COMMUNITY</span>
+
+                <span class="shooting-star" aria-hidden="true"></span>
 
                 <h1>Lost something?<br>
                     <span>Let's find it.</span>
@@ -120,6 +122,7 @@
         </section>
 
         <section class="report-section" id="report-section">
+            <div id="checkerboard-reveal" class="checkerboard-reveal" aria-hidden="true"></div>
             <div class="report-intro">
                 <span class="eyebrow">HELP YOUR COMMUNITY</span>
                 <h2>Report an item</h2>
@@ -207,6 +210,16 @@
                     >
                 </div>
 
+                <div class="form-group">
+                    <label for="item-image">Item photo (optional, up to 5 MB)</label>
+                    <input
+                        type="file"
+                        id="item-image"
+                        name="image"
+                        accept="image/jpeg,image/png,image/webp,image/gif"
+                    >
+                    <img id="image-preview" class="image-preview" alt="Selected item photo preview" hidden>
+                </div>
                 <button type="submit" id="submit-button"
                         class="button button-primary submit-button">
                     Submit Report
@@ -238,6 +251,10 @@
         const formMessage = document.getElementById("form-message");
         const statusMessage = document.getElementById("status-message");
         const submitButton = document.getElementById("submit-button");
+        const imageInput = document.getElementById("item-image");
+        const imagePreview = document.getElementById("image-preview");
+        const reportSection = document.getElementById("report-section");
+        const checkerboardReveal = document.getElementById("checkerboard-reveal");
 
         let items = [];
 
@@ -270,6 +287,13 @@
             contact.className = "item-detail";
             contact.textContent = "Contact: " + (item.contact || "Not provided");
 
+            if (item.imageDataUrl) {
+                const image = document.createElement("img");
+                image.className = "item-photo";
+                image.src = item.imageDataUrl;
+                image.alt = item.title ? "Photo of " + item.title : "Reported item photo";
+                card.appendChild(image);
+            }
             card.append(badge, title, description, location, date, contact);
 
             return card;
@@ -315,8 +339,10 @@
                 return;
             }
 
-            filteredItems.forEach((item) => {
-                itemList.appendChild(createItemCard(item));
+            filteredItems.forEach((item, index) => {
+                const card = createItemCard(item);
+                card.style.setProperty("--card-index", index);
+                itemList.appendChild(card);
             });
         }
 
@@ -380,6 +406,21 @@
             }
         }
 
+        function readImageAsDataUrl(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(new Error("Could not read the selected image."));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        imageInput.addEventListener("change", () => {
+            const file = imageInput.files[0];
+            imagePreview.hidden = !file;
+            if (file) imagePreview.src = URL.createObjectURL(file);
+        });
+
         reportForm.addEventListener("submit", async (event) => {
             event.preventDefault();
 
@@ -397,6 +438,18 @@
             };
 
             try {
+                const selectedImage = imageInput.files[0];
+                if (selectedImage) {
+                    const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+                    if (!allowedTypes.includes(selectedImage.type)) {
+                        throw new Error("Choose a JPG, PNG, WebP, or GIF image.");
+                    }
+                    if (selectedImage.size > 5 * 1024 * 1024) {
+                        throw new Error("The image must be 5 MB or smaller.");
+                    }
+                    newItem.imageDataUrl = await readImageAsDataUrl(selectedImage);
+                }
+
                 const response = await fetch(API_URL, {
                     method: "POST",
                     headers: {
@@ -428,6 +481,8 @@ if (!savedItem || (!savedItem.id && !savedItem._id)) {
 
                 items.unshift(savedItem);
                 reportForm.reset();
+                imagePreview.hidden = true;
+                imagePreview.removeAttribute("src");
 
                 // Default the date field to today's local date.
                 setDefaultDate();
@@ -467,6 +522,39 @@ if (!savedItem || (!savedItem.id && !savedItem._id)) {
 
         searchInput.addEventListener("input", renderItems);
         typeFilter.addEventListener("change", renderItems);
+
+        for (let row = 0; row < 8; row += 1) {
+            for (let column = 0; column < 8; column += 1) {
+                const tile = document.createElement("span");
+                const diagonal = row + column;
+                const tileColor = (row + column) % 2 === 0
+                    ? "#514477"
+                    : "#e5d9c8";
+
+                tile.className = "checkerboard-tile";
+                tile.style.setProperty("--tile-color", tileColor);
+                tile.style.setProperty(
+                    "--tile-delay",
+                    `${Math.floor(diagonal / 2) * 45 + (diagonal % 2) * 120}ms`
+                );
+                checkerboardReveal.appendChild(tile);
+            }
+        }
+
+        if ("IntersectionObserver" in window) {
+            const reportRevealObserver = new IntersectionObserver((entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) {
+                    reportSection.classList.add("is-revealing");
+                    checkerboardReveal.classList.add("is-revealing");
+                    reportRevealObserver.disconnect();
+                }
+            }, { threshold: 0.12 });
+
+            reportRevealObserver.observe(reportSection);
+        } else {
+            reportSection.classList.add("is-revealing");
+            checkerboardReveal.classList.add("is-revealing");
+        }
 
         setDefaultDate();
         loadItems();

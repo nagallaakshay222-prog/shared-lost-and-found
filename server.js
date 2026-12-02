@@ -8,7 +8,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Middleware
-app.use(express.json());
+app.use(express.json({ limit: "7mb" }));
 
 // Serve frontend
 app.use(express.static(path.join(__dirname, "public")));
@@ -43,6 +43,10 @@ const itemSchema = new mongoose.Schema({
         type: String,
         required: true,
         trim: true
+    },
+    imageDataUrl: {
+        type: String,
+        default: null
     }
 }, {
     timestamps: true
@@ -73,7 +77,8 @@ app.post("/api/items", async (req, res) => {
             location,
             type,
             date,
-            contact
+            contact,
+            imageDataUrl
         } = req.body;
 
         if (
@@ -95,6 +100,21 @@ app.post("/api/items", async (req, res) => {
             });
         }
 
+        if (imageDataUrl !== undefined && imageDataUrl !== null && imageDataUrl !== "") {
+            const imageMatch = typeof imageDataUrl === "string"
+                ? imageDataUrl.match(/^data:image\/(jpeg|png|webp|gif);base64,([A-Za-z0-9+/]+={0,2})$/)
+                : null;
+            const imageBytes = imageMatch
+                ? Math.floor(imageMatch[2].length * 3 / 4) - (imageMatch[2].endsWith("==") ? 2 : imageMatch[2].endsWith("=") ? 1 : 0)
+                : Infinity;
+
+            if (!imageMatch || imageBytes > 5 * 1024 * 1024) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Image must be a JPG, PNG, WebP, or GIF no larger than 5 MB."
+                });
+            }
+        }
         if (!["Lost", "Found"].includes(type)) {
             return res.status(400).json({
                 success: false,
@@ -108,7 +128,8 @@ app.post("/api/items", async (req, res) => {
             location: location.trim(),
             type,
             date: date.trim(),
-            contact: contact.trim()
+            contact: contact.trim(),
+            imageDataUrl: imageDataUrl || null
         });
 
         res.status(201).json({
